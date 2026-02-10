@@ -1,0 +1,11 @@
+Jenis_Tanaman,Kelembaban_Tanah,Suhu_Udara,Kelembaban_Udara,Status_Penyiraman
+Padi,20,35,40,1
+Jagung,65,28,60,0
+Ubi,45,30,55,1
+Padi,90,25,80,0
+Jagung,30,33,45,1
+Ubi,80,26,70,0
+Padi,15,38,30,1
+Jagung,75,27,75,0
+Ubi,25,36,35,1
+Padi,95,22,90,0

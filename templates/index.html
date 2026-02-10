@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Cerdas Penyiraman Tanaman</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e8f5e9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-bg {
+            background: linear-gradient(135deg, #2e7d32, #66bb6a);
+            color: white;
+            padding: 30px;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #2e7d32;
+        }
+
+        .nav-pills .nav-link {
+            color: #2e7d32;
+        }
+
+        .result-box {
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-responsive {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            background: #2e7d32 !important;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="header-bg text-center">
+                        <h2 class="mb-1"><i class="fas fa-leaf me-2"></i>Smart Irrigation System</h2>
+                        <p class="mb-0 opacity-75">Classification using Backpropagation Neural Network</p>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <!-- TAB NAVIGASI -->
+                        <ul class="nav nav-pills nav-fill mb-4">
+                            <li class="nav-item">
+                                <a class="nav-link {% if mode == 'manual' %}active{% endif %}" href="/">
+                                    <i class="fas fa-keyboard me-2"></i>Input Manual
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if mode == 'upload' %}active{% endif %}" href="/upload">
+                                    <i class="fas fa-file-csv me-2"></i>Upload CSV (Batch)
+                                </a>
+                            </li>
+                        </ul>
+
+                        <!-- KONTEN: INPUT MANUAL -->
+                        {% if mode == 'manual' %}
+                        <form method="POST" action="/">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-success">Kelembaban Tanah (%)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-water"></i></span>
+                                        <input type="number" class="form-control" name="tanah" placeholder="0-100"
+                                            required value="{{ input.tanah }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-danger">Suhu Udara (°C)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-temperature-high"></i></span>
+                                        <input type="number" class="form-control" name="suhu" placeholder="20-40"
+                                            required value="{{ input.suhu }}">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-primary">Kelembaban Udara (%)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-wind"></i></span>
+                                        <input type="number" class="form-control" name="udara" placeholder="0-100"
+                                            required value="{{ input.udara }}">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                                    <i class="fas fa-search me-2"></i>Analisis Kebutuhan Air
+                                </button>
+                            </div>
+                        </form>
+
+                        {% if hasil %}
+                        <div class="result-box text-center alert alert-{{ warna }}">
+                            <i
+                                class="fas {% if 'TIDAK' in hasil %}fa-check-circle{% else %}fa-exclamation-circle{% endif %} me-2"></i>
+                            {{ hasil }}
+                        </div>
+                        {% endif %}
+                        {% endif %}
+
+                        <!-- KONTEN: UPLOAD CSV -->
+                        {% if mode == 'upload' %}
+                        <div class="text-center">
+                            <div class="alert alert-info border-0 bg-light text-dark">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Format CSV harus memiliki kolom: <strong>Kelembaban_Tanah, Suhu_Udara,
+                                    Kelembaban_Udara</strong>
+                            </div>
+
+                            <form method="POST" action="/upload" enctype="multipart/form-data" class="mb-4">
+                                <div class="input-group input-group-lg">
+                                    <input type="file" class="form-control" name="file" accept=".csv" required>
+                                    <button class="btn btn-primary" type="submit">
+                                        <i class="fas fa-cloud-upload-alt me-2"></i>Analisis File
+                                    </button>
+                                </div>
+                            </form>
+
+                            {% if pesan %}
+                            <div class="alert alert-success d-flex align-items-center justify-content-center">
+                                <i class="fas fa-check-double me-2"></i>{{ pesan }}
+                            </div>
+                            {% endif %}
+
+                            {% if tabel %}
+                            <div class="table-responsive rounded shadow-sm border">
+                                {{ tabel|safe }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+
+                    </div>
+                    <div class="card-footer text-center bg-transparent border-top-0 pb-4">
+                        <span class="badge bg-secondary rounded-pill px-3 py-2">Model Accuracy: 93.3%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

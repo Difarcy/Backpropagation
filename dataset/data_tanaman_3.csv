@@ -1,0 +1,11 @@
+Jenis_Tanaman,Kelembaban_Tanah,Suhu_Udara,Kelembaban_Udara,Status_Penyiraman
+Mawar,30,28,50,1
+Anggrek,70,25,80,0
+Kaktus,10,35,20,0
+Mawar,50,30,60,1
+Anggrek,20,32,40,1
+Kaktus,5,40,10,0
+Mawar,80,24,70,0
+Anggrek,60,27,75,0
+Kaktus,15,38,25,0
+Mawar,40,29,55,1

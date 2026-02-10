@@ -1,0 +1,11 @@
+Jenis_Tanaman,Kelembaban_Tanah,Suhu_Udara,Kelembaban_Udara,Status_Penyiraman
+Semangka,25,35,40,1
+Melon,80,26,70,0
+Stroberi,45,20,60,1
+Semangka,65,30,55,0
+Melon,15,38,30,1
+Stroberi,90,22,80,0
+Semangka,35,33,45,1
+Melon,75,28,75,0
+Stroberi,10,25,50,1
+Semangka,95,29,90,0
